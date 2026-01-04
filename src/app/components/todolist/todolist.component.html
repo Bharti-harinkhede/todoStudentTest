@@ -1,0 +1,36 @@
+<div class="row mb-5">
+    <div class="col-6 mb-3 mb-md-0">
+
+        <div class="form-group">
+            <label for="todoItem">Todo Item</label>
+            <input type="text" class="form-control" placeholder="type here" #todoItem>
+        </div>
+
+        <button *ngIf="!isInEditMode" (click)="onTodoAdd()" class="btn-block" mat-raised-button color="accent">Add
+            Todo</button>
+        <button *ngIf="isInEditMode" (click)="onTodoUpdate()" class="btn-block" mat-raised-button color="accent">Update
+            Todo</button>
+    </div>
+
+
+    <div class="col-6">
+        <ul class="list-group" *ngIf="todoArr.length > 0;else notodo">
+            <li class="list-group-item d-flex justify-content-between align-items-center"
+                *ngFor="let todo of todoArr; trackBy : trackById">
+                <strong>{{todo.todoItem}}</strong>
+                <div>
+                    <button (click)="onEdit(todo)" mat-mini-fab color="primary" class="mr-3">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button (click)="onRemove(todo.todoId)" mat-mini-fab color="warn" class="mr-3">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </li>
+        </ul>
+
+        <ng-template #notodo>
+            <p class="alert alert-info">NO TODO ITEMS!!!</p>
+        </ng-template>
+    </div>
+</div>
